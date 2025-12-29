@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protein & Water Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        
+        .date {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        
+        .tracker {
+            margin-bottom: 30px;
+        }
+        
+        .tracker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .tracker-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .tracker-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            flex: 1;
+            min-width: 60px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-add {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-add:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        
+        .btn-subtract {
+            background: #f1f1f1;
+            color: #666;
+        }
+        
+        .btn-subtract:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .input-group input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .input-group button {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .reset-btn {
+            width: 100%;
+            padding: 12px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.2s;
+        }
+        
+        .reset-btn:hover {
+            background: #ee5a52;
+            transform: translateY(-2px);
+        }
+        
+        .celebration {
+            text-align: center;
+            font-size: 40px;
+            margin: 10px 0;
+            animation: bounce 0.5s;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Intake Tracker</h1>
+        <div class="date" id="currentDate"></div>
+        
+        <!-- Protein Tracker -->
+        <div class="tracker">
+            <div class="tracker-header">
+                <span class="tracker-title">🥩 Protein</span>
+                <span class="tracker-value"><span id="proteinValue">0</span> / 100g</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="proteinProgress" style="width: 0%"></div>
+            </div>
+            <div class="controls">
+                <button class="btn btn-add" onclick="addProtein(10)">+10g</button>
+                <button class="btn btn-add" onclick="addProtein(20)">+20g</button>
+                <button class="btn btn-add" onclick="addProtein(30)">+30g</button>
+                <button class="btn btn-subtract" onclick="addProtein(-10)">-10g</button>
+            </div>
+            <div class="input-group">
+                <input type="number" id="proteinInput" placeholder="Custom amount">
+                <button onclick="addCustomProtein()">Add</button>
+            </div>
+            <div id="proteinCelebration"></div>
+        </div>
+        
+        <!-- Water Tracker -->
+        <div class="tracker">
+            <div class="tracker-header">
+                <span class="tracker-title">💧 Water</span>
+                <span class="tracker-value"><span id="waterValue">0</span> / 100oz</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="waterProgress" style="width: 0%"></div>
+            </div>
+            <div class="controls">
+                <button class="btn btn-add" onclick="addWater(8)">+8oz</button>
+                <button class="btn btn-add" onclick="addWater(16)">+16oz</button>
+                <button class="btn btn-add" onclick="addWater(32)">+32oz</button>
+                <button class="btn btn-subtract" onclick="addWater(-8)">-8oz</button>
+            </div>
+            <div class="input-group">
+                <input type="number" id="waterInput" placeholder="Custom amount">
+                <button onclick="addCustomWater()">Add</button>
+            </div>
+            <div id="waterCelebration"></div>
+        </div>
+        
+        <button class="reset-btn" onclick="resetDaily()">Reset Today's Tracking</button>
+    </div>
+
+    <script>
+        // Initialize data
+        let protein = 0;
+        let water = 0;
+        const TARGET = 100;
+        
+        // Check if we need to reset for a new day
+        function checkNewDay() {
+            const today = new Date().toDateString();
+            const lastDate = localStorage.getItem('lastTrackerDate');
+            
+            if (lastDate !== today) {
+                localStorage.setItem('lastTrackerDate', today);
+                localStorage.setItem('protein', '0');
+                localStorage.setItem('water', '0');
+                return true;
+            }
+            return false;
+        }
+        
+        // Load saved data
+        function loadData() {
+            checkNewDay();
+            protein = parseInt(localStorage.getItem('protein') || '0');
+            water = parseInt(localStorage.getItem('water') || '0');
+            updateDisplay();
+        }
+        
+        // Save data
+        function saveData() {
+            localStorage.setItem('protein', protein.toString());
+            localStorage.setItem('water', water.toString());
+        }
+        
+        // Update display
+        function updateDisplay() {
+            document.getElementById('proteinValue').textContent = protein;
+            document.getElementById('waterValue').textContent = water;
+            
+            const proteinPercent = Math.min((protein / TARGET) * 100, 100);
+            const waterPercent = Math.min((water / TARGET) * 100, 100);
+            
+            document.getElementById('proteinProgress').style.width = proteinPercent + '%';
+            document.getElementById('waterProgress').style.width = waterPercent + '%';
+            
+            // Show celebration when target is reached
+            if (protein >= TARGET && proteinPercent === 100) {
+                showCelebration('proteinCelebration');
+            }
+            if (water >= TARGET && waterPercent === 100) {
+                showCelebration('waterCelebration');
+            }
+        }
+        
+        // Show celebration
+        function showCelebration(elementId) {
+            const element = document.getElementById(elementId);
+            if (!element.innerHTML) {
+                element.innerHTML = '<div class="celebration">🎉</div>';
+                setTimeout(() => {
+                    element.innerHTML = '';
+                }, 2000);
+            }
+        }
+        
+        // Add protein
+        function addProtein(amount) {
+            protein = Math.max(0, protein + amount);
+            saveData();
+            updateDisplay();
+        }
+        
+        // Add custom protein
+        function addCustomProtein() {
+            const input = document.getElementById('proteinInput');
+            const amount = parseInt(input.value);
+            if (amount) {
+                addProtein(amount);
+                input.value = '';
+            }
+        }
+        
+        // Add water
+        function addWater(amount) {
+            water = Math.max(0, water + amount);
+            saveData();
+            updateDisplay();
+        }
+        
+        // Add custom water
+        function addCustomWater() {
+            const input = document.getElementById('waterInput');
+            const amount = parseInt(input.value);
+            if (amount) {
+                addWater(amount);
+                input.value = '';
+            }
+        }
+        
+        // Reset daily tracking
+        function resetDaily() {
+            if (confirm('Reset today\'s tracking? This cannot be undone.')) {
+                protein = 0;
+                water = 0;
+                saveData();
+                updateDisplay();
+            }
+        }
+        
+        // Display current date
+        function displayDate() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date().toLocaleDateString('en-US', options);
+            document.getElementById('currentDate').textContent = today;
+        }
+        
+        // Initialize on load
+        window.onload = function() {
+            displayDate();
+            loadData();
+        };
+        
+        // Handle Enter key in inputs
+        document.getElementById('proteinInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') addCustomProtein();
+        });
+        
+        document.getElementById('waterInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') addCustomWater();
+        });
+    </script>
+</body>
+</html>
